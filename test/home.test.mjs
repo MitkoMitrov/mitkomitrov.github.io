@@ -58,7 +58,7 @@ test('selected work highlights a live product alongside past and development pro
   assert.doesNotMatch(document.querySelector('main').textContent, /coming soon|lorem ipsum|guarantee zero|15% returning/i);
 });
 
-test('homepage links the latest three published Redis articles in descending publication order', () => {
+test('homepage links the latest three published articles in descending publication order', () => {
   const links = [...document.querySelectorAll('#articles .article-link')];
   assert.equal(links.length, 3);
   assert.deepEqual(links.map(link => link.getAttribute('href')), articles.map(article => article.href));

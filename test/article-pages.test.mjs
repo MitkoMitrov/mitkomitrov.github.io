@@ -14,6 +14,15 @@ const entries = await readPublishedArticles();
 test('migrated LinkedIn articles preserve all original text and locally playable media', async () => {
   const sources = JSON.parse(await readFile('docs/architecture/REDIS-MIGRATION-SOURCES.json', 'utf8'));
   assert.equal(sources.length, 3);
+  sources.push({
+    articleId: 'retry-storms',
+    slug: 'why-retries-can-make-a-failing-system-even-worse',
+    originalUrl: 'https://www.linkedin.com/pulse/why-retries-can-make-failing-system-even-worse-mitko-mitrov-tkqtf/',
+    published: '2026-12-02',
+    sourceTextWords: 554,
+    normalizedTextSha256: '364efd3e86a1688da9aea9dd1ad8959afdd9ec2956cf1739287efb2a4811103e',
+    videos: 3,
+  });
   for (const source of sources) {
     const entry = entries.find(entry => entry.data.articleId === source.articleId);
     assert.equal(entry.data.originalUrl, source.originalUrl);

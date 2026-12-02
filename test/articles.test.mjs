@@ -25,7 +25,7 @@ test('article catalogue renders every published entry as a thumbnail card, newes
       assert.equal(card.querySelector('img').getAttribute('alt'), '', 'The adjacent title labels the decorative cover');
     } else assert.ok(card.querySelector('.article-card-placeholder'));
     assert.ok(card.textContent.includes(expected[index].source === 'website' ? 'Read article' : 'Read on LinkedIn'));
-    assert.ok(card.textContent.includes('Redis'));
+    assert.ok(card.textContent.includes(expected[index].topic));
   }
   assert.equal(document.querySelectorAll('script:not([type="application/ld+json"]):not([data-analytics-bootstrap]), astro-island, iframe').length, 0);
 });
