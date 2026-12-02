@@ -53,6 +53,18 @@ test('migrated LinkedIn articles preserve all original text and locally playable
     assert.doesNotMatch(body.innerHTML, /media\.licdn\.com|dms\.licdn\.com|Recommended by LinkedIn/);
   }
 });
+test('article images respect the reading column and preserve their natural aspect ratio', async () => {
+  const html = await readFile('dist/articles/why-retries-can-make-a-failing-system-even-worse/index.html', 'utf8');
+  const document = new JSDOM(html).window.document;
+  const image = document.querySelector('.article-body .article-media img');
+  assert.ok(image, 'The original article cover must remain visible');
+  assert.ok((await readFile(`dist${image.getAttribute('src')}`)).length);
+  assert.ok(Number(image.getAttribute('width')) > 0 && Number(image.getAttribute('height')) > 0);
+  const css = await readFile('src/styles/global.css', 'utf8');
+  assert.match(css, /\.article-body img\s*\{[^}]*max-width:\s*100%;[^}]*height:\s*auto/);
+  assert.match(css, /\.article-media img\s*\{[^}]*display:\s*block;[^}]*width:\s*100%/);
+});
+
 test('published article routes contain the complete body and valid article metadata without client fetching', async () => {
   assert.ok(entries.length >= 5, 'Keep all five original Redis articles alongside CMS publications');
   for (const {data, body} of entries) {
