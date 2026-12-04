@@ -42,6 +42,15 @@ test('Paraskeva and portfolio routes render without horizontal overflow in real 
               first.ctaFits=[...doc.querySelectorAll('.ps-button')].every(a=>{const r=a.getBoundingClientRect();return r.width>0&&r.left>=0&&r.right<=first.client+1});
               details[1].querySelector('summary').click();
               first.detailsOperable=!details[1].open;
+              const quiz=doc.querySelector('[data-ps-fit]');
+              const steps=[...quiz.querySelectorAll('[data-fit-step]')],next=quiz.querySelector('[data-fit-next]');
+              first.quizReady=quiz.dataset.fitReady==='true'&&next.disabled&&steps.filter(s=>!s.hidden).length===1;
+              ['missed','complex','uncertain','different','replay'].forEach((value,i)=>{steps[i].querySelector('input[value="'+value+'"]').click();next.click();});
+              const result=quiz.querySelector('[data-fit-result]');
+              first.quizOperable=!result.hidden&&result.dataset.fitKind==='strong';
+              first.quizOverflow=doc.documentElement.scrollWidth;
+              quiz.querySelector('[data-fit-restart]').click();
+              first.quizReset=result.hidden&&next.disabled&&steps.filter(s=>!s.hidden).length===1;
             }
             done(first);
           }catch(error){reject(error)}
@@ -77,6 +86,8 @@ test('Paraskeva and portfolio routes render without horizontal overflow in real 
       if(m.route==='/paraskeva/'){
         assert.equal(m.expandedScroll,m.client,`Expanded scenarios overflow at ${m.width}px`);
         assert.equal(m.scenarios,3);assert.ok(m.ctaFits);assert.ok(m.detailsOperable);
+        assert.ok(m.quizReady&&m.quizOperable&&m.quizReset, 'Quiz controls must work in Chrome');
+        assert.equal(m.quizOverflow,m.client,'Quiz results must not overflow');
       }
     }
   }finally{server.closeAllConnections();await new Promise(done=>server.close(done));await rm(profile,{recursive:true,force:true});}

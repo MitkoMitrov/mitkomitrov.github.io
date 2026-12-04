@@ -1,0 +1,41 @@
+---
+import {paraskeva} from '../data/paraskeva.mjs';
+import {fitQuestions, evaluateParaskevaFit, mountParaskevaFit} from '../lib/paraskeva-fit.mjs';
+// Both functions are self-contained and sourced from this repository. No external scripts.
+const script = '('+mountParaskevaFit.toString()+')(document.querySelector("[data-ps-fit]"),'+evaluateParaskevaFit.toString()+');';
+---
+<section class="ps-section ps-fit" id="fit" aria-labelledby="ps-fit-heading" data-ps-fit>
+  <div class="ps-section-head">
+    <p class="ps-kicker">30-SECOND FIT CHECK</p>
+    <h2 id="ps-fit-heading">Do you need Paraskeva?</h2>
+    <p>Answer five short questions and find out whether a custom trading automation platform makes sense for your workflow. A simpler tool might be all you need.</p>
+  </div>
+  <div class="ps-fit-ui" data-fit-ui hidden>
+    <div class="ps-fit-progress">
+      <span data-fit-progress role="status" aria-live="polite">Question 1 of 5</span>
+      <progress data-fit-meter aria-label="Assessment progress" max={fitQuestions.length} value="1"></progress>
+    </div>
+    {fitQuestions.map((q,i)=><fieldset class="ps-fit-step" data-fit-step hidden={i!==0}>
+      <legend tabindex="-1">{q.question}</legend>
+      <div class="ps-fit-options">{q.options.map(([value,label])=><label class="ps-fit-option"><input type="radio" name={`ps-fit-${q.id}`} value={value}/><span>{label}</span></label>)}</div>
+    </fieldset>)}
+    <div class="ps-fit-controls" data-fit-controls>
+      <button type="button" class="ps-fit-back" data-fit-back disabled>← Back</button>
+      <button type="button" class="ps-fit-primary" data-fit-next disabled>Next question</button>
+    </div>
+    <div class="ps-fit-result" data-fit-result hidden aria-live="polite">
+      <p class="ps-kicker">YOUR ASSESSMENT</p>
+      <h3 tabindex="-1" data-fit-title></h3>
+      <p data-fit-copy></p>
+      <p class="ps-fit-reason-label" data-fit-reason-label hidden>Based on your answers:</p>
+      <ul data-fit-reasons hidden></ul>
+      <div class="ps-fit-controls">
+        <button type="button" class="ps-fit-back" data-fit-restart>Start again</button>
+        <a class="ps-fit-primary" data-fit-demo href={paraskeva.demoHref} hidden>Request a scoped demo ↗</a>
+      </div>
+    </div>
+    <p class="ps-fit-note">Your answers stay in this page. No information is collected by the assessment. This is a preliminary software fit check, not financial advice or a promise of trading results.</p>
+  </div>
+  <noscript><p>Enable JavaScript to complete the assessment. You can still explore the <a href="#capabilities">platform capabilities</a> without it.</p></noscript>
+  <script is:inline set:html={script}></script>
+</section>
