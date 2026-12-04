@@ -18,7 +18,7 @@ export async function verifyBuild(root = fileURLToPath(new URL('../', import.met
   // Only published article metadata may add generated article routes.
   const catalogue = await readFile(join(output, 'articles/index.html'), 'utf8');
   assert.match(catalogue, /rel="canonical" href="https:\/\/mitko\.mk\/articles\/"/);
-  const expected = ['index.html', 'articles/index.html', 'about/index.html', 'work/index.html', 'publication.json', 'sitemap.xml', 'robots.txt', ...caseStudies.map(project => `work/${project.slug}/index.html`)];
+  const expected = ['index.html', 'articles/index.html', 'about/index.html', 'work/index.html', 'paraskeva/index.html', 'paraskeva/articles/index.html', 'publication.json', 'sitemap.xml', 'robots.txt', ...caseStudies.map(project => `work/${project.slug}/index.html`)];
   for (const {data} of await readPublishedArticles(root)) {
     const route = `articles/${data.slug}/index.html`;
     const article = await readFile(join(output, route), 'utf8');

@@ -1,0 +1,18 @@
+---
+import {paraskeva} from '../data/paraskeva.mjs';
+interface Props { current?: 'overview' | 'articles' }
+const {current='overview'} = Astro.props;
+---
+<div class="ps-brandbar">
+  <a class="ps-brand" href={paraskeva.href} aria-label="Paraskeva overview">
+    <svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#123d3b"/><path d="M10 24V10h8a5 5 0 0 1 0 10h-3m-5-5h7" stroke="#c9f3d9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Paraskeva<span class="ps-brand-sub">TRADING AUTOMATION</span></span>
+  </a>
+  <nav aria-label="Paraskeva navigation">
+    <a href="/paraskeva/" aria-current={current==='overview'?'page':undefined}>Overview</a>
+    <a href="/paraskeva/#architecture">Architecture</a>
+    <a href="/paraskeva/#scenarios">Scenarios</a>
+    <a href="/paraskeva/articles/" aria-current={current==='articles'?'page':undefined}>Articles</a>
+  </nav>
+  <a class="ps-text-link ps-nav-demo" href={paraskeva.demoHref}>Request a demo ↗</a>
+</div>

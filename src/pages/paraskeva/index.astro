@@ -1,0 +1,84 @@
+---
+import Document from '../../layouts/Document.astro';
+import ParaskevaNav from '../../components/ParaskevaNav.astro';
+import {paraskeva, capabilities, scenarios} from '../../data/paraskeva.mjs';
+import {getParaskevaArticles} from '../../lib/articles';
+import ArticleCard from '../../components/ArticleCard.astro';
+import '../../styles/paraskeva.css';
+const articles = await getParaskevaArticles();
+const serviceData = {
+  '@context':'https://schema.org','@type':'Service',name:'Paraskeva',
+  serviceType:'Custom trading automation implementation', description:paraskeva.summary,
+  url:'https://mitko.mk/paraskeva/',provider:{'@type':'Person',name:'Mitko Mitrov',url:'https://mitko.mk/'},
+};
+---
+<Document title="Paraskeva — Custom Trading Automation Platform | Mitko Mitrov" description={paraskeva.summary} canonicalPath="/paraskeva/" bodyClass="paraskeva-site">
+  <Fragment slot="head"><script type="application/ld+json" set:html={JSON.stringify(serviceData).replace(/</g,'\\u003c')} /></Fragment>
+  <div class="ps-shell">
+    <ParaskevaNav />
+    <section class="ps-hero" aria-labelledby="ps-title">
+      <div class="ps-hero-copy">
+        <p class="ps-kicker"><span class="ps-status-dot"></span> Working platform · Custom engagements</p>
+        <h1 id="ps-title">Trading automation.<br/><span>On your terms.</span></h1>
+        <p>Paraskeva turns incoming trade instructions into coordinated execution workflows — with custom business rules, durable state and evidence-based recovery.</p>
+        <div class="ps-actions"><a class="ps-button" href={paraskeva.demoHref}>Request a personalized demo <span aria-hidden="true">↗</span></a><a class="ps-secondary" href="#architecture">Explore architecture <span aria-hidden="true">↓</span></a></div>
+        <p class="ps-small">Built for custom implementations, not a one-size-fits-all signal copier.</p>
+      </div>
+      <div class="ps-system" aria-label="Conceptual architecture: input, interpreter and custom rules, execution, evidence">
+        <div class="ps-system-top"><span>PLATFORM OVERVIEW</span><span class="ps-status-dot"></span></div>
+        <div class="ps-system-node"><span class="ps-system-label">01 · INPUT</span><strong>Message provider</strong><small>Incoming instructions and updates</small></div>
+        <span class="ps-system-arrow" aria-hidden="true">↓</span>
+        <div class="ps-system-node ps-system-core"><span class="ps-system-label">02 · PARASKEVA ENGINE</span><strong>Interpret · Decide · Execute</strong><small>Custom rules + persistent state</small><div class="ps-system-tags"><span>Ownership</span><span>Validation</span><span>Recovery</span></div></div>
+        <span class="ps-system-arrow" aria-hidden="true">↓</span>
+        <div class="ps-system-node"><span class="ps-system-label">03 · OUTPUT</span><strong>Execution provider</strong><small>Broker adapter or historical simulator</small></div>
+        <div class="ps-system-foot"><span>Audit trail</span><span>Monitoring</span><span>Replay</span></div>
+      </div>
+    </section>
+    <div class="ps-proof" aria-label="Design principles"><span>01 / Provider boundary</span><span>02 / Persistent lifecycle</span><span>03 / Isolated instances</span><span>04 / Historical validation</span></div>
+
+    <section class="ps-section" id="capabilities" aria-labelledby="ps-capabilities">
+      <div class="ps-section-head"><p class="ps-kicker">THE CAPABILITIES</p><h2 id="ps-capabilities">More than order execution.</h2><p>Automation becomes useful when the rules are specific to the customer — and reliable when those rules remain understandable under unexpected conditions.</p></div>
+      <div class="ps-capability-grid">{capabilities.map(cap => <article class="ps-capability"><span class="ps-number">{cap.number}</span><h3>{cap.title}</h3><p>{cap.text}</p></article>)}</div>
+    </section>
+
+    <section class="ps-section ps-architecture" id="architecture" aria-labelledby="ps-architecture-title">
+      <div class="ps-section-head"><p class="ps-kicker">ENGINEERING ARCHITECTURE</p><h2 id="ps-architecture-title">Separate the rules from the integrations.</h2><p>Provider-specific adapters connect to structured domain logic. The execution engine coordinates actions, persistence and verification; operating tools observe and supervise isolated instances.</p></div>
+      <figure class="ps-architecture-map">
+        <div class="ps-map-band"><span>CONTROL PLANE</span><strong>Instance registry · Supervisor · Operational dashboard</strong></div>
+        <ol class="ps-core-flow">
+          <li><small>INPUT</small><strong>Message source</strong><span>Adapter + event intake</span></li>
+          <li><small>DOMAIN</small><strong>Interpretation &amp; policy</strong><span>Structured plans + validation</span></li>
+          <li><small>ORCHESTRATION</small><strong>Execution engine</strong><span>Lifecycle + reconciliation</span></li>
+          <li><small>OUTPUT</small><strong>Execution adapter</strong><span>Broker or simulator</span></li>
+        </ol>
+        <div class="ps-map-support">
+          <div><small>STATE</small><strong>Persistent journal</strong><p>Action intent, confirmed results and recovery checkpoints</p></div>
+          <div><small>OBSERVABILITY</small><strong>Tracing &amp; health</strong><p>Read-only audit and diagnostics, monitoring and time alignment</p></div>
+          <div><small>VALIDATION</small><strong>Historical replay</strong><p>Recorded events and market data through supported execution logic</p></div>
+          <div><small>SUPPORTING DOMAIN</small><strong>Historical eligibility</strong><p>Review and policy-driven admission of older instructions</p></div>
+        </div>
+        <figcaption>Conceptual component view. This illustrates responsibilities, not a claim of fully interchangeable providers or universal rule coverage.</figcaption>
+      </figure>
+      <aside class="ps-proof-note"><strong>Verified implementation example</strong><p>The existing proof of concept uses MetaTrader 5 as an execution provider. Other message-source and execution-provider integrations are scoped and validated for each engagement. Historical replay currently covers supported strategies; live-result agreement is not claimed.</p></aside>
+    </section>
+
+    <section class="ps-section" id="scenarios" aria-labelledby="ps-scenarios-title">
+      <div class="ps-section-head"><p class="ps-kicker">EXAMPLE WORKFLOWS</p><h2 id="ps-scenarios-title">See the engine in action.</h2><p>These illustrated scenarios explain the type of custom logic the platform handles. They are not prescribed trading strategies or performance claims.</p></div>
+      <div class="ps-scenario-list">{scenarios.map((scenario,i)=><details class="ps-scenario" open={i===0}><summary><span class="ps-scenario-index">0{i+1}</span><span><strong>{scenario.title}</strong><small>Illustrative scenario</small></span><span class="ps-expand" aria-hidden="true">+</span></summary><div class="ps-scenario-body"><p>{scenario.intro}</p><ol>{scenario.steps.map(([title,description],j)=><li><span class="ps-step-number">0{j+1}</span><div><h3>{title}</h3><p>{description}</p></div></li>)}</ol></div></details>)}</div>
+    </section>
+
+    <section class="ps-section ps-engagement" aria-labelledby="ps-engage-title">
+      <div class="ps-section-head"><p class="ps-kicker">WORK WITH ME</p><h2 id="ps-engage-title">Your strategy. Your requirements. A custom implementation.</h2><p>For traders, signal providers and trading teams whose workflows go beyond off-the-shelf tools.</p></div>
+      <div class="ps-engagement-grid"><div><span>01</span><h3>Discovery</h3><p>Understand the message sources, execution environment, rules and failure scenarios.</p></div><div><span>02</span><h3>Personalized demo</h3><p>Walk through a representative scenario using a safe demonstration or sanitized replay.</p></div><div><span>03</span><h3>Implementation</h3><p>Agree on scope, acceptance criteria, delivery and validation for the requested integration.</p></div></div>
+      <a class="ps-button" href={paraskeva.demoHref}>Request a personalized demo <span aria-hidden="true">↗</span></a>
+    </section>
+
+    <section class="ps-section" id="articles" aria-labelledby="ps-articles-title">
+      <div class="ps-section-head"><p class="ps-kicker">ENGINEERING NOTES</p><h2 id="ps-articles-title">Inside Paraskeva.</h2><p>Articles about the architecture, decisions and lessons behind the platform.</p></div>
+      {articles.length ? <ul class="article-grid ps-article-grid">{articles.slice(0,3).map(article=><li><ArticleCard article={article}/></li>)}</ul> : <p class="ps-empty">No Paraskeva articles have been published yet.</p>}
+      <a class="ps-text-link" href="/paraskeva/articles/">Explore Paraskeva articles →</a>
+    </section>
+    <section class="ps-credit" aria-labelledby="ps-credit-title"><div><p class="ps-kicker">ABOUT THE ENGINEERING</p><h2 id="ps-credit-title">Built through engineering and collaboration.</h2><p>I'm Mitko Mitrov, a software engineer contributing to the platform's architecture, execution logic, reliability and validation in collaboration with the project team. This page presents the engineering and customer use cases without exposing proprietary rules or account information.</p></div><a class="ps-secondary" href="/about/">About Mitko →</a></section>
+    <p class="ps-disclaimer">Paraskeva automates specified workflows; it does not provide investment advice or guarantee trade outcomes. Provider support, operational limits and validation requirements are agreed per engagement.</p>
+  </div>
+</Document>

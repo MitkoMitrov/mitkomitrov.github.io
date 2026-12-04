@@ -12,6 +12,7 @@ export const profile = {
 
 // Primary navigation points to content pages and the experience timeline.
 export const navigation = [
+  {label: 'Paraskeva', href: '/paraskeva/'},
   {label: 'Articles', href: '/articles/'},
   {label: 'Experience', href: '/#experience'},
   {label: 'Projects', href: '/work/'},
