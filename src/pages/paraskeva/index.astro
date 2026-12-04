@@ -1,6 +1,7 @@
 ---
 import Document from '../../layouts/Document.astro';
 import ParaskevaNav from '../../components/ParaskevaNav.astro';
+import ParaskevaFitQuiz from '../../components/ParaskevaFitQuiz.astro';
 import {paraskeva, capabilities, scenarios} from '../../data/paraskeva.mjs';
 import {getParaskevaArticles} from '../../lib/articles';
 import ArticleCard from '../../components/ArticleCard.astro';
@@ -22,7 +23,7 @@ const serviceData = {
         <h1 id="ps-title">Trading automation.<br/><span>On your terms.</span></h1>
         <p>Paraskeva turns incoming trade instructions into coordinated execution workflows — with custom business rules, durable state and evidence-based recovery.</p>
         <div class="ps-actions"><a class="ps-button" href={paraskeva.demoHref}>Request a personalized demo <span aria-hidden="true">↗</span></a><a class="ps-secondary" href="#architecture">Explore architecture <span aria-hidden="true">↓</span></a></div>
-        <p class="ps-small">Built for custom implementations, not a one-size-fits-all signal copier.</p>
+        <p class="ps-small">Built for custom implementations, not a one-size-fits-all signal copier. <a class="ps-text-link" href="#fit">Check your fit →</a></p>
       </div>
       <div class="ps-system" aria-label="Conceptual architecture: input, interpreter and custom rules, execution, evidence">
         <div class="ps-system-top"><span>PLATFORM OVERVIEW</span><span class="ps-status-dot"></span></div>
@@ -35,6 +36,8 @@ const serviceData = {
       </div>
     </section>
     <div class="ps-proof" aria-label="Design principles"><span>01 / Provider boundary</span><span>02 / Persistent lifecycle</span><span>03 / Isolated instances</span><span>04 / Historical validation</span></div>
+
+    <ParaskevaFitQuiz />
 
     <section class="ps-section" id="capabilities" aria-labelledby="ps-capabilities">
       <div class="ps-section-head"><p class="ps-kicker">THE CAPABILITIES</p><h2 id="ps-capabilities">More than order execution.</h2><p>Automation becomes useful when the rules are specific to the customer — and reliable when those rules remain understandable under unexpected conditions.</p></div>
