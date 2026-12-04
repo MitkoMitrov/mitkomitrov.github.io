@@ -48,6 +48,7 @@ test('Paraskeva and portfolio routes render without horizontal overflow in real 
               ['missed','complex','uncertain','different','replay'].forEach((value,i)=>{steps[i].querySelector('input[value="'+value+'"]').click();next.click();});
               const result=quiz.querySelector('[data-fit-result]');
               first.quizOperable=!result.hidden&&result.dataset.fitKind==='strong';
+              first.needsVisible=result.querySelectorAll('[data-fit-reasons] .ps-fit-need-mark').length===9&&result.querySelector('[data-fit-identified-count]').textContent==='9';
               first.quizOverflow=doc.documentElement.scrollWidth;
               quiz.querySelector('[data-fit-restart]').click();
               first.quizReset=result.hidden&&next.disabled&&steps.filter(s=>!s.hidden).length===1;
@@ -86,7 +87,7 @@ test('Paraskeva and portfolio routes render without horizontal overflow in real 
       if(m.route==='/paraskeva/'){
         assert.equal(m.expandedScroll,m.client,`Expanded scenarios overflow at ${m.width}px`);
         assert.equal(m.scenarios,3);assert.ok(m.ctaFits);assert.ok(m.detailsOperable);
-        assert.ok(m.quizReady&&m.quizOperable&&m.quizReset, 'Quiz controls must work in Chrome');
+        assert.ok(m.quizReady&&m.quizOperable&&m.quizReset&&m.needsVisible, 'Quiz controls and diagnostic icons must work in Chrome');
         assert.equal(m.quizOverflow,m.client,'Quiz results must not overflow');
       }
     }

@@ -24,11 +24,25 @@ const script = '('+mountParaskevaFit.toString()+')(document.querySelector("[data
       <button type="button" class="ps-fit-primary" data-fit-next disabled>Next question</button>
     </div>
     <div class="ps-fit-result" data-fit-result hidden aria-live="polite">
-      <p class="ps-kicker">YOUR ASSESSMENT</p>
+      <div class="ps-fit-result-heading"><p class="ps-kicker">YOUR ASSESSMENT</p><span class="ps-fit-result-badge" data-fit-badge></span></div>
       <h3 tabindex="-1" data-fit-title></h3>
       <p data-fit-copy></p>
-      <p class="ps-fit-reason-label" data-fit-reason-label hidden>Based on your answers:</p>
-      <ul data-fit-reasons hidden></ul>
+      <div class="ps-fit-diagnostic" data-fit-diagnostic hidden>
+        <div class="ps-fit-diagnostic-head"><strong>Your workflow needs</strong><span>Based on your answers, not a numerical score.</span></div>
+        <div class="ps-fit-diagnostic-grid">
+          <div class="ps-fit-need-group">
+            <h4><span class="ps-fit-need-mark ps-fit-mark-yes" aria-hidden="true">✓</span> Identified needs <span class="ps-fit-count" data-fit-identified-count>0</span></h4>
+            <ul class="ps-fit-need-list" data-fit-reasons></ul>
+            <p class="ps-fit-empty" data-fit-identified-empty hidden>No unmet needs identified in these areas.</p>
+          </div>
+          <div class="ps-fit-need-group ps-fit-need-group-muted">
+            <h4><span class="ps-fit-need-mark ps-fit-mark-no" aria-hidden="true">×</span> Not indicated <span class="ps-fit-count" data-fit-not-indicated-count>0</span></h4>
+            <ul class="ps-fit-need-list" data-fit-not-indicated></ul>
+            <p class="ps-fit-empty" data-fit-not-indicated-empty hidden>All listed needs were indicated by your answers.</p>
+          </div>
+        </div>
+        <p class="ps-fit-diagnostic-note">Not indicated means this need did not emerge from your answers; it is not proof that your existing setup covers it.</p>
+      </div>
       <div class="ps-fit-controls">
         <button type="button" class="ps-fit-back" data-fit-restart>Start again</button>
         <a class="ps-fit-primary" data-fit-demo href={paraskeva.demoHref} hidden>Request a scoped demo ↗</a>
