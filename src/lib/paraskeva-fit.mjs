@@ -76,7 +76,7 @@ export function evaluateParaskevaFit(answers) {
     };
   }
   if (severe >= 2 || (severe >= 1 && (reasons.length >= 2 || highWorkload))) return {
-    kind:'strong',title:'Paraskeva may be a strong fit.',
+    kind:'strong',title:'Paraskeva is a strong fit for You.',
     copy:'Your answers point to operational needs beyond simple copying. A tailored implementation could be worth evaluating, provided the rules are specified and your providers can be integrated and validated.',
     reasons,needs,demo:true,
   };
