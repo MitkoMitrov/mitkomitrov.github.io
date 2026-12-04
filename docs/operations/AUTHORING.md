@@ -3,7 +3,7 @@
 Production editor implementation: `cms/`. Its deployment and production webhook must be connected before this replaces the existing Markdown workflow. The WEB-01 Studio remains a separate test environment.
 
 1. Sign in to the production Studio with the owner account and create an Article.
-2. Enter title, slug, summary, topic, tags and publication date. The stable article ID is generated once; keep it unchanged. Choose a lowercase, hyphenated slug and keep it stable after publication.
+2. Enter title, slug, summary, topic, tags and publication date. For Paraskeva-specific posts choose **Related project → Paraskeva**; leave it empty for Redis and other general articles. Published Paraskeva articles are indexed in both `/articles/` and `/paraskeva/articles/`, with a single canonical `/articles/<slug>/` page. The stable article ID is generated once; keep it unchanged. Choose a lowercase, hyphenated slug and keep it stable after publication.
 3. Write or paste into Body. Use headings, bold/italic, links, lists, named sizes, simple rectangular tables and language-labelled code blocks. Merged/nested tables and arbitrary font sizes are unsupported. A failed paste shows an error instead of silently flattening the table.
 4. Open Preview. This renders the supported article content inside the authenticated editor without sending draft text to a preview server. Review links, table overflow and code. A preview is not publication.
 5. Wait for native Sanity save confirmation. Drafts remain in Sanity; the public compiler requests only published documents. Sign out when finished.

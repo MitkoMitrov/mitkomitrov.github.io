@@ -1,0 +1,19 @@
+---
+import {paraskeva} from '../data/paraskeva.mjs';
+import Arrow from './Arrow.astro';
+import '../styles/paraskeva.css';
+---
+<section class="section container paraskeva-home-feature" id="paraskeva" aria-labelledby="paraskeva-feature-title">
+  <div class="ps-feature-copy">
+    <p class="ps-kicker"><span class="ps-status-dot"></span> Featured engineering project</p>
+    <h2 id="paraskeva-feature-title">Paraskeva</h2>
+    <p class="ps-feature-tagline">Trading automation, tailored to your rules.</p>
+    <p>{paraskeva.summary}</p>
+    <a class="ps-button" href={paraskeva.href}>Explore Paraskeva <Arrow /></a>
+  </div>
+  <div class="ps-feature-flow" aria-label="Message providers, custom rule engine, execution providers">
+    <span>MESSAGE PROVIDERS</span><span aria-hidden="true">↓</span>
+    <strong>Paraskeva <small>Custom execution rules</small></strong>
+    <span aria-hidden="true">↓</span><span>EXECUTION PROVIDERS</span>
+  </div>
+</section>

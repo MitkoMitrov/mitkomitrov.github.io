@@ -7,6 +7,7 @@ export const articleSchema = z.object({
   title: z.string().min(5).max(160),
   summary: z.string().min(20).max(300),
   topic: z.string().min(1).max(40),
+  project: z.literal('paraskeva').optional(),
   tags: z.array(z.string().min(1).max(40)).min(1).max(8),
   author: z.literal('Mitko Mitrov'),
   published: z.iso.date(),
@@ -34,10 +35,16 @@ export function mergeCatalogue(entries, external) {
   return [
     ...published.map(({data}) => ({
       id: data.articleId, title: data.title, summary: data.summary, topic: data.topic,
+      ...(data.project ? {project: data.project} : {}),
       source: 'website', date: data.published,
       dateLabel: new Intl.DateTimeFormat('en-GB', {day:'numeric', month:'short', year:'numeric', timeZone:'UTC'}).format(new Date(data.published)),
       thumbnail: data.thumbnail, href: `/articles/${data.slug}/`,
     })),
     ...external.filter(article => !originals.has(article.href)),
   ].sort((a, b) => b.date.localeCompare(a.date));
+}
+
+// Explicit association only; a topic or tag must never silently classify an article.
+export function articlesForProject(catalogue, project) {
+  return catalogue.filter(article => article.project === project);
 }

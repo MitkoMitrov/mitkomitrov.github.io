@@ -6,6 +6,7 @@ import Arrow from '../components/Arrow.astro';
 import Hero from '../components/Hero.astro';
 import ContactLinks from '../components/ContactLinks.astro';
 import ContactIcon from '../components/ContactIcon.astro';
+import ParaskevaFeature from '../components/ParaskevaFeature.astro';
 const articles = await getArticleCatalogue();
 ---
 <Document>
@@ -19,6 +20,8 @@ const articles = await getArticleCatalogue();
     </div>
     <img class="portrait" src="/assets/img/perfil2.jpg" width="1079" height="1079" alt="Portrait of Mitko Mitrov" decoding="async" />
   </section>
+
+  <ParaskevaFeature />
 
   <section class="section container articles-section" id="articles" aria-labelledby="articles-title">
     <div class="section-heading">

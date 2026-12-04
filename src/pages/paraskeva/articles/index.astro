@@ -1,0 +1,21 @@
+---
+import Document from '../../../layouts/Document.astro';
+import ParaskevaNav from '../../../components/ParaskevaNav.astro';
+import ArticleCard from '../../../components/ArticleCard.astro';
+import {getParaskevaArticles} from '../../../lib/articles';
+import '../../../styles/paraskeva.css';
+const articles = await getParaskevaArticles();
+---
+<Document title="Paraskeva — Engineering Articles | Mitko Mitrov" description="Architecture, trade execution, reliability, simulation and engineering notes specifically about Paraskeva." canonicalPath="/paraskeva/articles/" bodyClass="paraskeva-site">
+  <div class="ps-shell">
+    <ParaskevaNav current="articles" />
+    <section class="ps-section ps-articles-page" aria-labelledby="ps-article-title">
+      <a class="ps-text-link" href="/paraskeva/">← Paraskeva overview</a>
+      <p class="ps-kicker">ENGINEERING NOTES</p>
+      <h1 id="ps-article-title">Inside Paraskeva.</h1>
+      <p class="ps-page-deck">Technical decisions, reliability challenges and lessons from building the platform.</p>
+      {articles.length ? <ul class="article-grid ps-article-grid" aria-label="Paraskeva articles">{articles.map(article=><li><ArticleCard article={article}/></li>)}</ul> : <p class="ps-empty">No Paraskeva articles have been published yet. This collection will contain only articles associated with the project.</p>}
+      <a class="ps-text-link" href="/articles/">Browse all engineering articles →</a>
+    </section>
+  </div>
+</Document>

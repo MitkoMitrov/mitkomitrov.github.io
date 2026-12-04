@@ -15,6 +15,7 @@ export async function prepareCms(root = process.cwd(), documents, {request = pro
     const data = articleSchema.parse({
       articleId:doc.articleId, slug:doc.slug?.current, title:doc.title, summary:doc.summary,
       topic:doc.topic, tags:doc.tags, author:'Mitko Mitrov', published:doc.published,
+      ...(doc.project !== undefined ? {project:doc.project} : {}),
       status:'published', ...(doc.updated ? {updated:doc.updated} : {}),
       ...(doc.thumbnail ? {thumbnail:doc.thumbnail} : {}),
     });

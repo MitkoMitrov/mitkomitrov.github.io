@@ -30,7 +30,7 @@ const structuredData = {
   <article class="article-page" data-article-id={article.articleId} data-article-topic={article.topic}>
     <header class="article-header">
       <a class="back-link" href="/articles/">← All articles</a>
-      <p class="article-eyebrow">{article.topic} · Engineering notes</p>
+      <p class="article-eyebrow">{article.topic} · Engineering notes {article.project === 'paraskeva' && <span>· <a href="/paraskeva/articles/">Paraskeva</a></span>}</p>
       <h1>{article.title}</h1>
       <p class="article-deck">{article.summary}</p>
       <p class="article-byline">{article.author} · <time datetime={article.published}>{dateLabel}</time> · {readingMinutes} min read</p>
@@ -39,7 +39,7 @@ const structuredData = {
     {headings.length > 3 && <nav class="article-toc" aria-label="In this article"><h2>In this article</h2><ul>{headings.filter(heading => heading.depth === 2).map(heading => <li><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ul></nav>}
     <div class="article-body" data-article-body><Content /></div>
     <p class="copy-status" data-copy-status role="status" aria-live="polite"></p>
-    <footer class="article-end"><p>Have a question or a different experience?</p><a href="mailto:mitkomitrov09@gmail.com">Let’s talk engineering →</a><a href="/articles/">Browse all articles →</a></footer>
+    <footer class="article-end"><p>Have a question or a different experience?</p><a href="mailto:mitkomitrov09@gmail.com">Let’s talk engineering →</a><a href="/articles/">Browse all articles →</a>{article.project === 'paraskeva' && <a href="/paraskeva/">Explore Paraskeva →</a>}</footer>
   </article>
   <script is:inline data-article-tools set:html={articleTools} />
 </Document>

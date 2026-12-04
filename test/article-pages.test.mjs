@@ -132,7 +132,7 @@ test('sitemap includes public articles only and robots points at the correct dom
   const xml = await readFile('dist/sitemap.xml', 'utf8');
   const document = new JSDOM(xml, {contentType:'text/xml'}).window.document;
   const urls = [...document.querySelectorAll('loc')].map(node => node.textContent);
-  assert.deepEqual(urls.sort(), ['https://mitko.mk/', 'https://mitko.mk/articles/', 'https://mitko.mk/about/', 'https://mitko.mk/work/', ...caseStudies.map(project => `https://mitko.mk/work/${project.slug}/`), ...entries.map(({data}) => `https://mitko.mk/articles/${data.slug}/`)].sort());
+  assert.deepEqual(urls.sort(), ['https://mitko.mk/', 'https://mitko.mk/articles/', 'https://mitko.mk/about/', 'https://mitko.mk/work/', 'https://mitko.mk/paraskeva/', 'https://mitko.mk/paraskeva/articles/', ...caseStudies.map(project => `https://mitko.mk/work/${project.slug}/`), ...entries.map(({data}) => `https://mitko.mk/articles/${data.slug}/`)].sort());
   for (const draft of (await readArticles()).filter(entry => entry.data.status !== 'published')) assert.ok(!urls.includes(`https://mitko.mk/articles/${draft.data.slug}/`));
   assert.ok(urls.every(url => url.startsWith('https://mitko.mk/')));
   assert.match(await readFile('dist/robots.txt', 'utf8'), /Sitemap: https:\/\/mitko.mk\/sitemap.xml/);

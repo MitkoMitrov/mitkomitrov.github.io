@@ -34,6 +34,7 @@ export const article = {
     {name: 'tags', type: 'array', of: [{type: 'string'}], validation: r => r.required().min(1).max(8)},
     {name: 'thumbnail', title: 'Cover image path (optional)', type: 'string', description: 'Use an existing public /assets/img/ image path. Draft files are not uploaded.', validation: r => r.regex(/^\/assets\/img\/[a-zA-Z0-9_/-]+\.(?:webp|png|jpg|jpeg|avif)$/)},
     {name: 'topic', type: 'string', validation: r => r.required().max(40)},
+    {name: 'project', title: 'Related project (optional)', type: 'string', description: 'Select Paraskeva only for articles about the platform. They appear both in All Articles and in the Paraskeva section.', options: {list: [{title: 'Paraskeva', value: 'paraskeva'}]}},
     {name: 'body', type: 'array', of: [textBlock, {type: 'table'}, {type: 'code'}], validation: r => r.required()},
   ],
 };
