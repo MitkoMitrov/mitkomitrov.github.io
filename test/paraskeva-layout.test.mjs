@@ -11,7 +11,7 @@ import {JSDOM} from 'jsdom';
 const exec=promisify(execFile), dist=resolve('dist');
 const widths=[320,375,768,1280,1920];
 const routes=['/','/paraskeva/','/paraskeva/articles/'];
-const types={'.html':'text/html','.css':'text/css','.webp':'image/webp','.jpg':'image/jpeg','.png':'image/png','.svg':'image/svg'};
+const types={'.html':'text/html','.css':'text/css','.webp':'image/webp','.jpg':'image/jpeg','.png':'image/png','.svg':'image/svg','.mp4':'video/mp4'};
 
 async function findChrome(){
   const candidates=[process.env.CHROME_PATH,process.env.CHROME_BIN,...(process.platform==='win32'?[join(process.env.PROGRAMFILES||'C:/Program Files','Google/Chrome/Application/chrome.exe')]:['google-chrome','google-chrome-stable','chromium','chromium-browser'])].filter(Boolean);
@@ -39,6 +39,11 @@ test('Paraskeva and portfolio routes render without horizontal overflow in real 
               details.forEach(el=>el.open=true);
               first.expandedScroll=doc.documentElement.scrollWidth;
               first.scenarios=details.length;
+              const videos=[...doc.querySelectorAll('.ps-video video')];
+              first.videosFit=videos.length===5&&videos.every(video=>{
+                const r=video.getBoundingClientRect();
+                return r.width>0&&r.height>0&&r.left>=0&&r.right<=first.client+1&&Math.abs(r.width/r.height-16/9)<.03;
+              });
               first.ctaFits=[...doc.querySelectorAll('.ps-button')].every(a=>{const r=a.getBoundingClientRect();return r.width>0&&r.left>=0&&r.right<=first.client+1});
               details[1].querySelector('summary').click();
               first.detailsOperable=!details[1].open;
@@ -86,7 +91,7 @@ test('Paraskeva and portfolio routes render without horizontal overflow in real 
       assert.equal(m.scroll,m.client,`${m.route} overflow at ${m.width}px`);
       if(m.route==='/paraskeva/'){
         assert.equal(m.expandedScroll,m.client,`Expanded scenarios overflow at ${m.width}px`);
-        assert.equal(m.scenarios,3);assert.ok(m.ctaFits);assert.ok(m.detailsOperable);
+        assert.equal(m.scenarios,3);assert.ok(m.videosFit,'All five videos must fit at every tested width');assert.ok(m.ctaFits);assert.ok(m.detailsOperable);
         assert.ok(m.quizReady&&m.quizOperable&&m.quizReset&&m.needsVisible, 'Quiz controls and diagnostic icons must work in Chrome');
         assert.equal(m.quizOverflow,m.client,'Quiz results must not overflow');
       }

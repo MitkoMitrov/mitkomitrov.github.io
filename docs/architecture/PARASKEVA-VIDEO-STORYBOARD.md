@@ -38,10 +38,25 @@ Overlay: **Isolated strategies · Independent state · Shared supervision**
 Voiceover: "Separate automation instances keep strategy, account and state boundaries explicit."
 
 ## Editing and review
-- The first two 10-second clips are usable draft footage; correct distorted generated labels during editing. The first recovery clip is not approved: regenerate clip 3 using the revised time-coded prompt above. Clips 4 and 5 remain to generate.
+- All five concepts now have approved footage. The original dark recovery clip was superseded by the light regeneration. Use accurate editorial title bands and captions rather than relying on generated labels.
 - Make the held final frames visually consistent and use a title or narration to explain the static amber hold rather than making it look like a pending animation.
 - Hero edit: clips 1, 2, 3 and 4; close with Paraskeva wordmark and "Request a personalized demo". Optional clip 5 for longer version.
 - Add accurate labels manually after generation, use captions matching voiceover, and use an approved logo only if one exists.
 - Keep the portfolio page usable without playback. Provide captions and a text explanation. No autoplay audio.
 - For a technical demo, replace conceptual footage with actual sanitized recordings only after reviewing permissions and removing real signals, IDs, account data and private rules.
 - Export an optimized MP4 plus poster. The static site can later include approved media through its existing public asset pipeline. No third-party embeds required.
+
+
+## Published media mapping
+
+The landing page uses silent, on-demand H.264/MP4 videos with WebP posters and readable editorial labels. The overview combines clips 1–4 and a three-second closing call to action; clips 2–4 are also available individually within their example scenarios, and clip 5 appears by the architecture map. All footage is conceptual animation, not a live product recording.
+
+| Clip | Approved source filename suffix | Public asset |
+| --- | --- | --- |
+| 1 | `3fff5417(1).mp4` | `overview.mp4` (first chapter) |
+| 2 | `1acb57b4(1).mp4` | `custom-rules.mp4` |
+| 3 | `b7b41bda.mp4` | `recovery.mp4` |
+| 4 | `bac38699.mp4` | `historical-replay.mp4` |
+| 5 | `91ecbefb.mp4` | `isolated-instances.mp4` |
+
+The public MP4 files live in `assets/video/paraskeva/`, with matching posters under `assets/img/paraskeva/`. Original source files and the superseded `f9586e12(1).mp4` are not deployed.

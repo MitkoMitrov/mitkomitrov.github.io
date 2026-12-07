@@ -1,0 +1,24 @@
+---
+interface Props {
+  name: string;
+  slug: string;
+  caption: string;
+  duration: string;
+}
+const {name, slug, caption, duration} = Astro.props;
+const src = `/assets/video/paraskeva/${slug}.mp4`;
+---
+<figure class="ps-video">
+  <div class="ps-video-frame">
+    <video controls playsinline preload="none" width="1280" height="720"
+      poster={`/assets/img/paraskeva/${slug}.webp`} aria-label={name}
+      aria-describedby={`ps-video-${slug}-caption`}>
+      <source src={src} type="video/mp4" />
+      <a href={src}>Watch or download the video.</a>
+    </video>
+  </div>
+  <figcaption id={`ps-video-${slug}-caption`}>
+    <span class="ps-video-meta"><span>CONCEPTUAL ANIMATION</span><span>{duration} · Silent</span></span>
+    <span>{caption}</span>
+  </figcaption>
+</figure>

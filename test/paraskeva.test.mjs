@@ -31,6 +31,35 @@ test('Paraskeva is prominently featured on the portfolio and project index, with
   for(const a of page.querySelectorAll('a[href^="#"]')) assert.ok(page.getElementById(a.hash.slice(1)),a.href);
 });
 
+test('Paraskeva walkthrough media is local, optional, accessible and built with posters',async()=>{
+  const page=await html('/paraskeva/index.html');
+  const videos=[...page.querySelectorAll('video')];
+  const names=['overview','isolated-instances','custom-rules','recovery','historical-replay'];
+  assert.equal(videos.length,names.length);
+  for(const [i,video] of videos.entries()){
+    const slug=names[i];
+    const src=`/assets/video/paraskeva/${slug}.mp4`,poster=`/assets/img/paraskeva/${slug}.webp`;
+    assert.equal(video.querySelector('source[type="video/mp4"]').getAttribute('src'),src);
+    assert.equal(video.getAttribute('poster'),poster);
+    assert.equal(video.getAttribute('preload'),'none');
+    assert.ok(video.hasAttribute('controls')&&video.hasAttribute('playsinline'));
+    assert.ok(!video.hasAttribute('autoplay')&&!video.hasAttribute('loop'));
+    assert.equal(video.getAttribute('width'),'1280');
+    assert.equal(video.getAttribute('height'),'720');
+    assert.ok(video.getAttribute('aria-label'));
+    const caption=page.getElementById(video.getAttribute('aria-describedby'));
+    assert.ok(caption?.textContent.includes('CONCEPTUAL ANIMATION'));
+    assert.ok(caption?.textContent.includes('Silent'));
+    const mp4=await readFile('dist'+src),image=await readFile('dist'+poster);
+    assert.equal(mp4.toString('ascii',4,8),'ftyp');
+    assert.ok(mp4.length<3_000_000,'Keep each video below 3 MB');
+    assert.equal(image.toString('ascii',8,12),'WEBP');
+  }
+  assert.ok(page.querySelector('#walkthrough video'));
+  assert.equal(page.querySelectorAll('#architecture video').length,1);
+  assert.equal(page.querySelectorAll('#scenarios video').length,3);
+});
+
 test('Paraskeva classification is explicit and keeps a single canonical article URL',()=>{
   const base={articleId:'example',slug:'example',title:'Example article',summary:'Example summary with enough characters',topic:'Architecture',tags:['Paraskeva'],author:'Mitko Mitrov',published:'2026-01-01',status:'published'};
   const entry=(id,project,status='published')=>({data:{...base,articleId:id,slug:id,status,...(project?{project}:{})},body:'Synthetic body'});
