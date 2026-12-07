@@ -2,6 +2,7 @@
 import Document from '../../layouts/Document.astro';
 import ParaskevaNav from '../../components/ParaskevaNav.astro';
 import ParaskevaFitQuiz from '../../components/ParaskevaFitQuiz.astro';
+import ParaskevaVideo from '../../components/ParaskevaVideo.astro';
 import {paraskeva, capabilities, scenarios} from '../../data/paraskeva.mjs';
 import {getParaskevaArticles} from '../../lib/articles';
 import ArticleCard from '../../components/ArticleCard.astro';
@@ -24,6 +25,7 @@ const serviceData = {
         <p>Paraskeva turns incoming trade instructions into coordinated execution workflows — with custom business rules, durable state and evidence-based recovery.</p>
         <div class="ps-actions"><a class="ps-button" href={paraskeva.demoHref}>Request a personalized demo <span aria-hidden="true">↗</span></a><a class="ps-secondary" href="#architecture">Explore architecture <span aria-hidden="true">↓</span></a></div>
         <p class="ps-small">Built for custom implementations, not a one-size-fits-all signal copier. <a class="ps-text-link" href="#fit">Check your fit →</a></p>
+        <a class="ps-watch-link" href="#walkthrough"><span aria-hidden="true">▶</span> Watch the 43-second overview</a>
       </div>
       <div class="ps-system" aria-label="Conceptual architecture: input, interpreter and custom rules, execution, evidence">
         <div class="ps-system-top"><span>PLATFORM OVERVIEW</span><span class="ps-status-dot"></span></div>
@@ -36,6 +38,22 @@ const serviceData = {
       </div>
     </section>
     <div class="ps-proof" aria-label="Design principles"><span>01 / Provider boundary</span><span>02 / Persistent lifecycle</span><span>03 / Isolated instances</span><span>04 / Historical validation</span></div>
+
+    <section class="ps-section ps-video-section" id="walkthrough" aria-labelledby="ps-walkthrough-title">
+      <div class="ps-video-section-copy">
+        <p class="ps-kicker">PLATFORM WALKTHROUGH</p>
+        <h2 id="ps-walkthrough-title">From instruction to verified action.</h2>
+        <p>Follow a trade instruction through custom rules, interruption recovery and historical replay.</p>
+        <ol class="ps-video-chapters">
+          <li><span>00:00</span> Provider-independent workflow</li>
+          <li><span>00:10</span> Custom business rules</li>
+          <li><span>00:20</span> Recovery and reconciliation</li>
+          <li><span>00:30</span> Historical replay and investigation</li>
+        </ol>
+        <p class="ps-video-context">Illustrations of engineering concepts, not recordings of live trades or product interfaces.</p>
+      </div>
+      <ParaskevaVideo name="Paraskeva platform overview" slug="overview" duration="43 sec" caption="Instructions become coordinated actions; persistent state supports recovery, and recorded events support investigation." />
+    </section>
 
     <ParaskevaFitQuiz />
 
@@ -62,12 +80,20 @@ const serviceData = {
         </div>
         <figcaption>Conceptual component view. This illustrates responsibilities, not a claim of fully interchangeable providers or universal rule coverage.</figcaption>
       </figure>
+      <div class="ps-video-feature">
+        <div>
+          <p class="ps-kicker">MULTI-INSTANCE CONTROL</p>
+          <h3>Independent workflows, shared supervision.</h3>
+          <p>Each automation instance has its own configuration, state and execution boundary. The supervisor provides a centralized view of their status.</p>
+        </div>
+        <ParaskevaVideo name="Isolated automation instances and centralized supervision" slug="isolated-instances" duration="10 sec" caption="Three separate workflows are supervised together. One is on hold while the other two show confirmed outcomes." />
+      </div>
       <aside class="ps-proof-note"><strong>Verified implementation example</strong><p>The existing proof of concept uses MetaTrader 5 as an execution provider. Other message-source and execution-provider integrations are scoped and validated for each engagement. Historical replay currently covers supported strategies; live-result agreement is not claimed.</p></aside>
     </section>
 
     <section class="ps-section" id="scenarios" aria-labelledby="ps-scenarios-title">
       <div class="ps-section-head"><p class="ps-kicker">EXAMPLE WORKFLOWS</p><h2 id="ps-scenarios-title">See the engine in action.</h2><p>These illustrated scenarios explain the type of custom logic the platform handles. They are not prescribed trading strategies or performance claims.</p></div>
-      <div class="ps-scenario-list">{scenarios.map((scenario,i)=><details class="ps-scenario" open={i===0}><summary><span class="ps-scenario-index">0{i+1}</span><span><strong>{scenario.title}</strong><small>Illustrative scenario</small></span><span class="ps-expand" aria-hidden="true">+</span></summary><div class="ps-scenario-body"><p>{scenario.intro}</p><ol>{scenario.steps.map(([title,description],j)=><li><span class="ps-step-number">0{j+1}</span><div><h3>{title}</h3><p>{description}</p></div></li>)}</ol></div></details>)}</div>
+      <div class="ps-scenario-list">{scenarios.map((scenario,i)=><details class="ps-scenario" open={i===0}><summary><span class="ps-scenario-index">0{i+1}</span><span><strong>{scenario.title}</strong><small>Illustrative scenario</small></span><span class="ps-expand" aria-hidden="true">+</span></summary><div class="ps-scenario-body"><div class="ps-scenario-intro"><p>{scenario.intro}</p><ParaskevaVideo {...scenario.video} duration="10 sec" /></div><ol>{scenario.steps.map(([title,description],j)=><li><span class="ps-step-number">0{j+1}</span><div><h3>{title}</h3><p>{description}</p></div></li>)}</ol></div></details>)}</div>
     </section>
 
     <section class="ps-section ps-engagement" aria-labelledby="ps-engage-title">
