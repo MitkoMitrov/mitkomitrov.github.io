@@ -18,7 +18,10 @@ export async function verifyBuild(root = fileURLToPath(new URL('../', import.met
   // Only published article metadata may add generated article routes.
   const catalogue = await readFile(join(output, 'articles/index.html'), 'utf8');
   assert.match(catalogue, /rel="canonical" href="https:\/\/mitko\.mk\/articles\/"/);
-  const expected = ['index.html', 'articles/index.html', 'about/index.html', 'work/index.html', 'paraskeva/index.html', 'paraskeva/articles/index.html', 'publication.json', 'sitemap.xml', 'robots.txt', ...caseStudies.map(project => `work/${project.slug}/index.html`)];
+  const marketAgentRedirect = await readFile(join(output, 'marketagent/index.html'), 'utf8');
+  assert.match(marketAgentRedirect, /rel="canonical" href="https:\/\/mitko\.mk\/MarketAgent\/"/);
+  assert.ok(marketAgentRedirect.includes("location.replace('/MarketAgent/' + location.search + location.hash)"));
+  const expected = ['marketagent/index.html', 'index.html', 'articles/index.html', 'about/index.html', 'work/index.html', 'paraskeva/index.html', 'paraskeva/articles/index.html', 'publication.json', 'sitemap.xml', 'robots.txt', ...caseStudies.map(project => `work/${project.slug}/index.html`)];
   for (const {data} of await readPublishedArticles(root)) {
     const route = `articles/${data.slug}/index.html`;
     const article = await readFile(join(output, route), 'utf8');
