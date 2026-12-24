@@ -12,23 +12,28 @@ const html = await readFile('dist/index.html', 'utf8');
 const document = new JSDOM(html, {url: 'https://mitko.mk/'}).window.document;
 
 test('homepage renders the agreed hierarchy and shared navigation without JavaScript', () => {
-  assert.deepEqual([...document.querySelectorAll('main > section')].map(section => section.id), ['home', 'paraskeva', 'articles', 'experience', 'work', 'contact']);
+  assert.deepEqual([...document.querySelectorAll('main > section')].map(section => section.id), ['home', 'paraskeva', 'experience', 'work', 'articles', 'contact']);
   assert.deepEqual([...document.querySelectorAll('nav[aria-label="Primary navigation"] a')].map(link => link.textContent), ['Paraskeva', 'Articles', 'Experience', 'Projects']);
   assert.deepEqual([...document.querySelectorAll('nav[aria-label="Primary navigation"] a')].map(link => link.getAttribute('href')), ['/paraskeva/', '/articles/', '/#experience', '/work/']);
-  assert.equal(document.querySelector('h1').textContent, 'Mitko Mitrov');
-  const bioWords = document.querySelector('.intro-summary').textContent.trim().split(/\s+/).length;
-  assert.ok(bioWords >= 50 && bioWords <= 85, 'Keep the expanded CV-based bio scannable');
+  assert.match(document.querySelector('h1').textContent, /Software Engineer\s*& Product Builder\./);
+  assert.match(document.querySelector('.mm-author').textContent, /Mitko Mitrov/);
+  assert.equal(document.querySelector('.brand img').getAttribute('src'), '/assets/brand/mm-header.svg');
+  assert.equal(document.querySelector('link[rel="icon"]').getAttribute('href'), '/assets/brand/mm-icon.svg');
+  const summary = document.querySelector('#skills').textContent.trim();
+  assert.match(summary, /\.NET and React/);
+  assert.ok(summary.split(/\s+/).length <= 40);
+  assert.equal(document.querySelector('#experience a').href, 'mailto:mitkomitrov09@gmail.com?subject=CV%20request');
   assert.equal(document.querySelectorAll('a[href="/CV/CV.html"]').length, 0, 'No CV action in the minimal homepage');
   assert.equal(document.querySelectorAll('.timeline > li').length, 3);
   assert.deepEqual([...document.querySelectorAll('.timeline h3')].map(item => item.textContent), ['Meta5Team', 'Freelance', 'SPD Computing']);
   assert.deepEqual([...document.querySelectorAll('.timeline-period time')].map(time => time.dateTime), ['2022-03', '2021-10', '2026-03', '2019-10', '2021-05']);
   assert.match(document.querySelectorAll('.timeline-period')[1].textContent, /4 yrs 6 mos/);
   const highlights = document.querySelector('.timeline').textContent;
-  for (const topic of ['ASP.NET Core', 'React/Redux Toolkit', 'regression testing', 'structured logging', 'Vue.js', '.NET MAUI']) assert.ok(highlights.includes(topic), `Missing portfolio highlight: ${topic}`);
-  for (const entry of document.querySelectorAll('.timeline-highlights')) assert.ok(entry.children.length <= 3, 'Keep each role focused on selected highlights');
+  for (const topic of ['ASP.NET Core', 'React', 'bank branches', 'sports booking', 'Vue.js', '.NET MAUI']) assert.ok(highlights.includes(topic), `Missing portfolio highlight: ${topic}`);
+  for (const entry of document.querySelectorAll('.timeline-highlights')) assert.ok(entry.children.length === 1, 'Keep each role focused on selected highlights');
   for (const entry of document.querySelectorAll('.timeline-content')) assert.ok(entry.querySelector('ul > li'), 'Use scannable experience bullets');
   assert.doesNotMatch([...document.querySelectorAll('.timeline-highlights, .project-summary')].map(node => node.textContent).join(' '), /\d|\b(?:daily active users|bookings per month)\b/i, 'Omit operational counts and percentages');
-  assert.equal(document.querySelector('meta[name="color-scheme"]').content, 'light');
+  assert.equal(document.querySelector('meta[name="color-scheme"]').content, 'light dark');
   assert.equal(document.querySelectorAll('main').length, 1);
   assert.equal(document.querySelectorAll('h1').length, 1);
   assert.ok(document.title.includes('Mitko Mitrov'));
@@ -98,7 +103,9 @@ test('keyboard and semantic access have a skip target, section labels and workin
   for (const image of document.querySelectorAll('img')) assert.ok(image.hasAttribute('alt'));
   assert.equal(document.querySelector('.header-contact').href, 'mailto:mitkomitrov09@gmail.com');
   assert.equal(document.querySelector('.contact-email').href, 'mailto:mitkomitrov09@gmail.com');
-  for (const scope of [document.querySelector('#home'), document.querySelector('footer')]) {
+  assert.deepEqual([...document.querySelectorAll('#home a')].map(a => a.getAttribute('href')), ['/about/', '/work/', '#experience']);
+  {
+    const scope = document.querySelector('footer');
     const icons = [...scope.querySelectorAll('.contact-links a')];
     assert.equal(icons.length, 2);
     assert.equal(icons[0].href, 'https://www.linkedin.com/in/mitko-mitrov-14aa3b191/');
