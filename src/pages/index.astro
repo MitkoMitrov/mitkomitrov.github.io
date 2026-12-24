@@ -3,52 +3,37 @@ import Document from '../layouts/Document.astro';
 import {experience, profile, selectedWork} from '../data/portfolio.mjs';
 import {getArticleCatalogue} from '../lib/articles';
 import Arrow from '../components/Arrow.astro';
-import Hero from '../components/Hero.astro';
 import ContactLinks from '../components/ContactLinks.astro';
 import ContactIcon from '../components/ContactIcon.astro';
 import ParaskevaFeature from '../components/ParaskevaFeature.astro';
 const articles = await getArticleCatalogue();
 ---
-<Document>
-  <section class="intro container" id="home" aria-labelledby="intro-title">
+<Document
+  title="Mitko Mitrov — Software Engineer & Product Builder | .NET & React"
+  description="I’m Mitko Mitrov. I build .NET APIs, payment systems and trading automation tools. Explore my projects, engineering articles and experience, or request my CV."
+>
+  <section class="mm-intro" id="home" aria-labelledby="intro-title">
     <div id="about">
-      <Hero title="Mitko Mitrov" titleId="intro-title" tagline="Full-stack software engineer · .NET & React" align="start">
-        <div class="intro-summary" id="skills">{profile.bio.map(paragraph => <p>{paragraph}</p>)}</div>
-      </Hero>
-      <div class="stack-tags" aria-label="Core stack"><span>.NET</span><span>React</span></div>
-      <ContactLinks />
+      <a class="mm-author" href="/about/">
+        <img src="/assets/img/perfil2.jpg" width="48" height="48" alt="" />
+        Mitko Mitrov <Arrow />
+      </a>
+      <h1 id="intro-title">Software Engineer<br /><span>&amp; Product Builder</span><b>.</b></h1>
+      <p id="skills">I build payment systems and multi-tenant platforms with .NET and React. My own products automate trading workflows and turn market news into daily AI briefings.</p>
+      <div class="mm-actions">
+        <a href="/work/">View projects <Arrow /></a>
+        <a href="#experience">Experience <Arrow down /></a>
+      </div>
     </div>
-    <img class="portrait" src="/assets/img/perfil2.jpg" width="1079" height="1079" alt="Portrait of Mitko Mitrov" decoding="async" />
   </section>
 
   <ParaskevaFeature />
 
-  <section class="section container articles-section" id="articles" aria-labelledby="articles-title">
-    <div class="section-heading">
-      <h2 id="articles-title">Articles</h2>
-      <p>Practical engineering · Architecture & reliability</p>
-    </div>
-    <ul class="article-list">
-      {articles.slice(0, 3).map(article => (
-        <li>
-          <article>
-            <a class="article-link" href={article.href} data-article-outbound={article.source === 'linkedin' ? article.id : undefined}>
-              <div>
-                <h3>{article.title}</h3>
-                <p>{article.summary}</p>
-              </div>
-              <time datetime={article.date}>{article.dateLabel}</time>
-              <Arrow />
-            </a>
-          </article>
-        </li>
-      ))}
-    </ul>
-    <a class="button-link all-articles-link" href="/articles/">See all articles <Arrow /></a>
-  </section>
-
   <section class="section container" id="experience" aria-labelledby="experience-title">
-    <div class="section-heading"><h2 id="experience-title">Experience</h2></div>
+    <div class="section-heading mm-heading">
+      <h2 id="experience-title">Experience</h2>
+      <a href={`mailto:${profile.email}?subject=CV%20request`}>Request my CV <Arrow /></a>
+    </div>
     <ol class="timeline">
       {experience.map(job => (
         <li>
@@ -87,9 +72,33 @@ const articles = await getArticleCatalogue();
     <a class="project-link" href="/work/">View all projects</a>
   </section>
 
+  <section class="section container articles-section" id="articles" aria-labelledby="articles-title">
+    <div class="section-heading">
+      <h2 id="articles-title">Articles</h2>
+      <p>Practical engineering · Architecture & reliability</p>
+    </div>
+    <ul class="article-list">
+      {articles.slice(0, 3).map(article => (
+        <li>
+          <article>
+            <a class="article-link" href={article.href} data-article-outbound={article.source === 'linkedin' ? article.id : undefined}>
+              <div>
+                <h3>{article.title}</h3>
+                <p>{article.summary}</p>
+              </div>
+              <time datetime={article.date}>{article.dateLabel}</time>
+              <Arrow />
+            </a>
+          </article>
+        </li>
+      ))}
+    </ul>
+    <a class="button-link all-articles-link" href="/articles/">See all articles <Arrow /></a>
+  </section>
+
   <section class="section container contact-section" id="contact" aria-labelledby="contact-title">
     <h2 id="contact-title">Get in touch</h2>
-    <p>For roles, projects, or a good engineering conversation.</p>
+    <p>Hiring an engineer or planning a software project?</p>
     <a class="contact-email" href={`mailto:${profile.email}`}><ContactIcon kind="email" />{profile.email}</a>
   </section>
 </Document>

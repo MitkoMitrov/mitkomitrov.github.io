@@ -22,26 +22,17 @@ export const experience = [
   {
     company: 'Meta5Team', role: 'Software Engineer',
     start: '2022-03', startLabel: 'Mar 2022', end: null, endLabel: 'Present',
-    highlights: [
-      'Modernized a legacy product with modular ASP.NET Core APIs and a shared React/Redux Toolkit frontend, keeping tenant-specific behavior separate.',
-      'Built complete product workflows, from deposits and withdrawals to a .NET MAUI kiosk app with payment and printing hardware.',
-      'Made releases and production support more reliable through regression testing, structured logging and real-time diagnostics; mentored fellow developers.',
-    ],
+    highlights: ['Modernized a multi-tenant platform with ASP.NET Core and React, and built a .NET MAUI kiosk app that handles cash payments and receipt printing.'],
   },
   {
     company: 'Freelance', role: 'Full-Stack Developer',
     start: '2021-10', startLabel: 'Oct 2021', end: '2026-03', endLabel: 'Mar 2026', durationLabel: '4 yrs 6 mos',
-    highlights: [
-      'Delivered a sports booking platform end to end, shaping the Vue.js interface, booking flows and relational database.',
-      'Extended .NET business logic and reusable frontend components as client requirements evolved.',
-    ],
+    highlights: ['Built a sports booking platform from the Vue.js interface to the reservation logic and database.'],
   },
   {
     company: 'SPD Computing', role: 'Full-Stack Developer · Part-time',
     start: '2019-10', startLabel: 'Oct 2019', end: '2021-05', endLabel: 'May 2021',
-    highlights: [
-      'Helped modernize banking software and replace manual reporting and branch printing with automated workflows.',
-    ],
+    highlights: ['Helped automate reporting and document printing for bank branches.'],
   },
 ];
 
@@ -50,7 +41,7 @@ export const selectedWork = [
     id: 'marketagent',
     title: 'MarketAgent',
     category: 'Market intelligence · Python & AI',
-    summary: 'Built a market intelligence platform that turns Finnhub data into filtered, ranked and categorized news, company insights and daily OpenAI briefings. Implemented duplicate-story grouping, API rate limiting and caching, with automated publishing to a live dashboard.',
+    summary: 'Groups duplicate headlines, organizes news by company and publishes daily AI briefings using Finnhub and OpenAI.',
     href: 'https://mitko.mk/MarketAgent/',
   },
   {
